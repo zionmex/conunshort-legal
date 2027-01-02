@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ConUnShort Studio — Meta Authorization</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; background: #080b14; color: #eef2ff; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+      .card { background: #131b2e; border: 1px solid #32446b; border-radius: 16px; padding: 28px; max-width: 440px; text-align: center; }
+      .btn { display: inline-block; margin-top: 14px; padding: 10px 18px; background: #6366f1; color: #fff; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Returning to ConUnShort Studio...</h2>
+      <p>Forwarding Meta (Facebook &amp; Instagram) authorization to your local studio on port 3847.</p>
+      <a id="fallback" class="btn" href="http://localhost:3847/api/auth/meta/callback">Continue to Studio</a>
+    </div>
+    <script>
+      (function () {
+        var target = 'http://localhost:3847/api/auth/meta/callback' + window.location.search;
+        document.getElementById('fallback').href = target;
+        window.location.replace(target);
+      })();
+    </script>
+  </body>
+</html>
